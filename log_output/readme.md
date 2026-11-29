@@ -1,12 +1,22 @@
-# Log Output – Kubernetes Exercise 1.3
+# Log Output – Kubernetes Exercise 1
 
 ## Overview
 
 In this exercise, we created a simple Node.js application that generates log output, containerized it using Docker, and deployed it inside a local Kubernetes cluster using **k3d**.
 
-## 1. Build the Docker Image
+## 1. Create a Kubernetes Cluster
 
-First, we created a `Dockerfile` for our Node.js application.
+First, we used **k3d** to create a local Kubernetes cluster:
+
+```bash
+k3d cluster create mycluster
+```
+
+This creates a Kubernetes cluster named `mycluster`.
+
+## 2. Build the Docker Image
+
+Next, we created a `Dockerfile` for our Node.js application.
 
 Then, we built the Docker image locally:
 
@@ -23,16 +33,34 @@ The image is now available locally.
 
 For this exercise, we decided to use the local image.
 
-## 2. Create a Kubernetes Cluster
+## 3. Create the Kubernetes Deployment
 
-We used **k3d** to create a local Kubernetes cluster:
+We created a `deployment.yaml` file inside the `manifests` directory to define how Kubernetes should deploy our application.
+
+We applied the configuration using:
 
 ```bash
-k3d cluster create mycluster
+kubectl apply -f manifests/deployment.yaml
 ```
 
-This creates a Kubernetes cluster named `mycluster`.&#x20;
+This tells Kubernetes to create the resources defined in the manifest.
 
-but in my practice i created it first before anything else.
+## 4. Verify the Deployment
 
-## 3. 
+To check whether the deployment was created successfully:
+
+```bash
+kubectl get deployments
+```
+
+To check the running pods:
+
+```bash
+kubectl get pods
+```
+
+To view the application logs:
+
+```bash
+kubectl logs -l app=log-output
+```
