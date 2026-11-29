@@ -61,5 +61,5 @@ kubectl get pods
 To view the application logs:
 
 ```bash
-kubectl logs -l app=log-output
+kubectl logs -l app=the-project
 ```
