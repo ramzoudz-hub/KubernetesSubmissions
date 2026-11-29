@@ -15,3 +15,6 @@ spec:
       containers:
         - name: the-project
           image: the-project:latest
+          # Use Never so Kubernetes uses the local image
+          # instead of searching online on Docker Hub
+          imagePullPolicy: Never
