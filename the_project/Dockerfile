@@ -1,9 +1,12 @@
-FROM FROM node:22-alpine
-WORKDIR /app/
 
-COPY package*.json .
-COPY app.js .
+FROM node:22-alpine
 
-CMD ["node" , "app.js"]
+WORKDIR /app
 
+COPY package*.json ./
 
+RUN npm install
+
+COPY app.js ./
+
+CMD ["node", "app.js"]
