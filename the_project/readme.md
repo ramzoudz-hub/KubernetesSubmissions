@@ -5,7 +5,7 @@
 First, we created a local Kubernetes cluster using **k3d** with port mapping:
 
 ```bash
-k3d cluster create mycluster -p 8082:30080@agent:0
+k3d cluster create mycluster -p 8082:30080@agent:0 -a 1
 ```
 
 This creates a cluster named `mycluster` and maps port `8082` on the host machine to port `30080` on the Kubernetes agent node.
