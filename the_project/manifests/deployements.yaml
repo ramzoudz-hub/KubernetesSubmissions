@@ -14,11 +14,9 @@ spec:
     spec:
       containers:
         - name: the-project
-          image: the-project:latest
+          image: the-project:1.6
           # Use Never so Kubernetes uses the local image
           # instead of searching online on Docker Hub
           imagePullPolicy: Never
-          env:
-          -name: PORT
-            value: "3000"
-            
+          # if we put the image in docker hub
+          # imagePullPolicy: IfNotPresent
