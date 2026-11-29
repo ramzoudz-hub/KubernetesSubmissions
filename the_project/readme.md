@@ -1,9 +1,18 @@
-# The Project – Kubernetes Exercise 1.4
+# The Project – Kubernetes Exercise 1.5
 
+## 1. Create a Kubernetes Cluster
 
-## 1. Build the Docker Image
+First, we created a local Kubernetes cluster using **k3d**:
 
-First, we created a `Dockerfile` for our Node.js application.
+```bash
+k3d cluster create mycluster
+```
+
+This creates a Kubernetes cluster named `mycluster`.
+
+## 2. Build the Docker Image
+
+Next, we created a `Dockerfile` for our Node.js application.
 
 Then, we built the Docker image locally:
 
@@ -19,18 +28,6 @@ The image is now available locally.
 - Keep it locally and use it directly.
 
 For this exercise, we decided to use the local image.
-
-## 2. Create a Kubernetes Cluster
-
-We used **k3d** to create a local Kubernetes cluster:
-
-```bash
-k3d cluster create mycluster
-```
-
-This creates a Kubernetes cluster named `mycluster`.&#x20;
-
-but in my practice i created it first before anything else.
 
 ## 3. Create the Kubernetes Deployment
 
@@ -63,3 +60,25 @@ To view the application logs:
 ```bash
 kubectl logs -l app=the-project
 ```
+
+## 5. Access the Application Using Port Forwarding
+
+Since the application is running inside the Kubernetes cluster, we need to forward a local port to the container port.
+
+Run:
+
+```bash
+kubectl port-forward deployment/the-project 3000:3000
+```
+
+**Note:** Replace `the-project` with your Deployment name if it is different.
+
+This forwards traffic from port `3000` on our local machine to port `3000` in the Deployment's pod.
+
+Now, open the following URL in your browser:
+
+```text
+http://localhost:3000/
+```
+
+You should be able to access the application locally.

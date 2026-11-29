@@ -18,3 +18,7 @@ spec:
           # Use Never so Kubernetes uses the local image
           # instead of searching online on Docker Hub
           imagePullPolicy: Never
+          env:
+          -name: PORT
+            value: "3000"
+            
