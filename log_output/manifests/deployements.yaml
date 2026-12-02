@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: log-output
-          image: log-output:latest
+          image: log-output:1.7
           # Use Never so Kubernetes uses the local image
           # instead of searching online on Docker Hub
           imagePullPolicy: Never
